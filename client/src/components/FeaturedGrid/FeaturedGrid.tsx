@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Destination } from '../../types/destination'
+import type { CurrentWeather, RequestStatus } from '../../types/weather'
+import { formatTemperature, getWeatherLook } from '../../utils/weatherCodes'
 import { getDestinationImage } from '../../utils/images'
 import { PRICE_FORMATTER } from '../../utils/constants'
 import arrowIcon from '../../images/icons/arrow-up-right.svg'
@@ -9,9 +11,23 @@ import '../../styles/notch.css'
 interface FeaturedGridProps {
   featured: Destination
   second: Destination
+  weather?: CurrentWeather
+  weatherStatus: RequestStatus
 }
 
-function FeaturedGrid({ featured, second }: FeaturedGridProps) {
+function FeaturedGrid({ featured, second, weather, weatherStatus }: FeaturedGridProps) {
+  const look = weather ? getWeatherLook(weather.code) : null
+  let weatherValue = '...'
+  let weatherLabel = 'Cargando...'
+
+  if (weatherStatus === 'error') {
+    weatherValue = '--'
+    weatherLabel = 'No disponible'
+  } else if (weather && look) {
+    weatherValue = formatTemperature(weather.temperature)
+    weatherLabel = look.label
+  }
+
   return (
     <section className="featured" aria-label="Destinos destacados">
       <article className="featured__tile featured__tile_size_big">
@@ -59,9 +75,9 @@ function FeaturedGrid({ featured, second }: FeaturedGridProps) {
       </article>
 
       <article className="featured__tile featured__tile_theme_deep">
-        <p className="featured__label">Clima en {featured.landmark}</p>
-        <p className="featured__number">18°</p>
-        <p className="featured__label">Soleado</p>
+        <p className="featured__label">Clima ahora en {featured.landmark}</p>
+        <p className="featured__number">{weatherValue}</p>
+        <p className="featured__label">{weatherLabel}</p>
       </article>
 
       <article className="featured__tile featured__tile_theme_accent">

@@ -5,6 +5,7 @@ import { FEATURED_SLUG, PAGE_SIZE, SECOND_FEATURED_SLUG } from '../../utils/cons
 import Hero from '../Hero/Hero'
 import FeaturedGrid from '../FeaturedGrid/FeaturedGrid'
 import Destinations from '../Destinations/Destinations'
+import { useCurrentWeather } from '../../hooks/useCurrentWeather'
 
 const normalize = (text: string) =>
   text
@@ -18,6 +19,7 @@ function Main() {
   const [region, setRegion] = useState<RegionFilterValue>('Todos')
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE)
   const destinationsRef = useRef<HTMLElement>(null)
+  const { status: weatherStatus, weather, retry } = useCurrentWeather()
 
   const featured = findDestination(FEATURED_SLUG) ?? DESTINATIONS[0]
   const second = findDestination(SECOND_FEATURED_SLUG) ?? DESTINATIONS[1]
@@ -67,13 +69,21 @@ function Main() {
         onSearch={handleSearch}
         onExplore={scrollToDestinations}
       />
-      <FeaturedGrid featured={featured} second={second} />
+      <FeaturedGrid
+        featured={featured}
+        second={second}
+        weather={weather[featured.slug]}
+        weatherStatus={weatherStatus}
+      />
       <Destinations
         ref={destinationsRef}
         destinations={filteredDestinations.slice(0, visibleCount)}
         totalCount={filteredDestinations.length}
         activeRegion={region}
         query={query}
+        weather={weather}
+        weatherStatus={weatherStatus}
+        onRetry={retry}
         onRegionChange={handleRegionChange}
         onClearFilters={handleClearFilters}
         onLoadMore={() => setVisibleCount((count) => count + PAGE_SIZE)}

@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Destination } from '../../types/destination'
+import type { CurrentWeather } from '../../types/weather'
+import { formatTemperature, getWeatherLook } from '../../utils/weatherCodes'
 import { getDestinationImage } from '../../utils/images'
 import { PRICE_FORMATTER } from '../../utils/constants'
 import arrowIcon from '../../images/icons/arrow-up-right.svg'
@@ -8,9 +10,12 @@ import '../../styles/notch.css'
 
 interface DestinationCardProps {
   destination: Destination
+  weather?: CurrentWeather
 }
 
-function DestinationCard({ destination }: DestinationCardProps) {
+function DestinationCard({ destination, weather }: DestinationCardProps) {
+  const look = weather ? getWeatherLook(weather.code) : null
+
   return (
     <article className="card">
       <img
@@ -21,6 +26,13 @@ function DestinationCard({ destination }: DestinationCardProps) {
       />
       <div className="card__shade" aria-hidden="true" />
       <span className="card__region">{destination.region}</span>
+      {weather && look && (
+        <span className="card__weather" title={look.label}>
+          <img src={look.icon} alt="" width="18" height="18" />
+          {formatTemperature(weather.temperature)}
+          <span className="visually-hidden">, {look.label}</span>
+        </span>
+      )}
 
       <div className="card__info">
         <h3 className="card__title">{destination.name}</h3>

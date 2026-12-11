@@ -3,6 +3,7 @@ import { findDestination } from '../../utils/destinations'
 import { getDestinationImage } from '../../utils/images'
 import { PRICE_FORMATTER } from '../../utils/constants'
 import NotFound from '../NotFound/NotFound'
+import Forecast from '../Forecast/Forecast'
 import arrowLeftIcon from '../../images/icons/arrow-left.svg'
 import '../../styles/destination-page.css'
 
@@ -57,6 +58,8 @@ function DestinationPage() {
           </dl>
         </div>
       </div>
+
+      <Forecast key={destination.slug} destination={destination} />
     </article>
   )
 }

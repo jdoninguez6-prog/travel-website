@@ -31,3 +31,19 @@ export const NAV_LINKS = [
 ]
 
 export const TECHNOLOGIES = ['React', 'TypeScript', 'Vite', 'React Router', 'CSS Grid y Flexbox']
+
+export const WEATHER_API_URL: string =
+  import.meta.env.VITE_WEATHER_API_URL ?? 'https://api.open-meteo.com/v1/forecast'
+
+export const WEATHER_CACHE_KEY = 'wanderly-current-weather'
+export const WEATHER_CACHE_MAX_AGE_MS = 30 * 60 * 1000
+export const FORECAST_DAYS = 7
+
+export const REQUEST_ERROR_MESSAGE =
+  'Algo salió mal con la solicitud. Puede ser un problema de conexión o del servidor. Inténtalo de nuevo más tarde.'
+export const EMPTY_RESULTS_MESSAGE = 'No se encontró nada'
+
+export const DAY_FORMATTER = new Intl.DateTimeFormat('es-MX', {
+  weekday: 'short',
+  day: 'numeric',
+})
