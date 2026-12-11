@@ -1,0 +1,23 @@
+.not-found {
+  max-width: 560px;
+  margin: 80px auto 0;
+  text-align: center;
+}
+
+.not-found__code {
+  margin: 0;
+  color: var(--color-accent-light);
+  font-size: clamp(64px, 14vw, 120px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.not-found__title {
+  margin: 12px 0;
+  font-size: 26px;
+}
+
+.not-found__text {
+  margin: 0 0 28px;
+  color: var(--color-muted);
+}

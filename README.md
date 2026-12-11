@@ -1,75 +1,33 @@
-# React + TypeScript + Vite
+# Wanderly
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Wanderly es una aplicación web para descubrir destinos de todo el mundo y planear tu próximo viaje. Puedes buscar destinos, filtrarlos por región, ver los detalles de cada lugar y comparar precios.
 
-Currently, two official plugins are available:
+Proyecto final del programa de desarrollo web de TripleTen.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funcionalidades
 
-## React Compiler
+- Página principal con buscador de destinos y una cuadrícula de destinos destacados.
+- Filtro por región (Norteamérica, Sudamérica, Europa, Asia, África y Oceanía).
+- Lista de destinos con botón "Mostrar más" y mensaje cuando no hay resultados.
+- Página de detalle para cada destino.
+- Página "Sobre el autor".
+- Diseño adaptable desde 320 px hasta pantallas grandes.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologías
 
-## Expanding the ESLint configuration
+- React 19 y TypeScript
+- Vite
+- React Router
+- CSS con Flexbox y Grid, normalize.css y la fuente Inter
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Ejecutar en local
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+    cd client
+    npm install
+    npm run dev
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+La aplicación abre en http://localhost:3000.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Despliegue
 
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+Próximamente.

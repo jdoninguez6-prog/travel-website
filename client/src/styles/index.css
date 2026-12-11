@@ -1,0 +1,140 @@
+@import '../vendor/normalize.css';
+@import '../vendor/fonts.css';
+
+:root {
+  --color-bg: #05060f;
+  --color-surface: #11132a;
+  --color-surface-strong: #1b1f45;
+  --color-light: #e9ebff;
+  --color-white: #ffffff;
+  --color-text: #f4f5ff;
+  --color-muted: #9fa4d4;
+  --color-soft: #c9ccef;
+  --color-accent: #3d4bff;
+  --color-accent-light: #7c8cff;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --font-main: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --page-width: 1180px;
+  --page-padding: clamp(16px, 4vw, 24px);
+  --transition: 0.25s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-light);
+  outline-offset: 3px;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page__main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--page-padding) 56px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition), color var(--transition);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button_type_light {
+  background: var(--color-white);
+  color: var(--color-bg);
+}
+
+.button_type_accent {
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+.button_type_accent:hover {
+  background: #5562ff;
+}
+
+.button_type_dark {
+  background: var(--color-bg);
+  color: var(--color-white);
+}
+
+.button_type_outline {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: var(--color-white);
+}
+
+.button_type_outline:hover {
+  border-color: var(--color-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
