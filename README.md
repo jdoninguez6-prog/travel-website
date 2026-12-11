@@ -34,4 +34,4 @@ La aplicación abre en http://localhost:3000.
 
 ## Despliegue
 
-Próximamente.
+https://wanderly-sigma-ashy.vercel.app
