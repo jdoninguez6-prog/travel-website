@@ -7,7 +7,7 @@ Proyecto final del programa de desarrollo web de TripleTen.
 ## Enlaces
 
 - Front end: https://wanderly-sigma-ashy.vercel.app
-- API: PENDIENTE_URL_API
+- API: https://wanderly-api.vercel.app
 
 ## Funcionalidades
 
