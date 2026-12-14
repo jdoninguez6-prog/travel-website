@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express'
 import Booking, { TRIP_STYLES } from '../models/booking.js'
 import { BadRequestError, ForbiddenError, NotFoundError } from '../errors/http-errors.js'
+import { MAX_TRAVELERS, MESSAGES } from '../utils/constants.js'
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 
@@ -39,34 +40,34 @@ export async function createBooking(req: Request, res: Response) {
   const returnDate = readDate(body.returnDate)
 
   if (!destinationSlug || !destinationName) {
-    throw new BadRequestError('El destino es obligatorio')
+    throw new BadRequestError(MESSAGES.destinationRequired)
   }
 
   if (!Number.isFinite(priceFrom) || priceFrom < 0) {
-    throw new BadRequestError('El precio no es válido')
+    throw new BadRequestError(MESSAGES.invalidPrice)
   }
 
   if (!departureDate || !returnDate) {
-    throw new BadRequestError('Las fechas de salida y regreso son obligatorias')
+    throw new BadRequestError(MESSAGES.datesRequired)
   }
 
   const today = new Date()
   today.setUTCHours(0, 0, 0, 0)
 
   if (departureDate < today) {
-    throw new BadRequestError('La fecha de salida no puede estar en el pasado')
+    throw new BadRequestError(MESSAGES.departureInPast)
   }
 
   if (returnDate <= departureDate) {
-    throw new BadRequestError('La fecha de regreso debe ser posterior a la de salida')
+    throw new BadRequestError(MESSAGES.returnBeforeDeparture)
   }
 
-  if (!Number.isInteger(travelers) || travelers < 1 || travelers > 9) {
-    throw new BadRequestError('El número de viajeros debe ser entre 1 y 9')
+  if (!Number.isInteger(travelers) || travelers < 1 || travelers > MAX_TRAVELERS) {
+    throw new BadRequestError(MESSAGES.invalidTravelers)
   }
 
   if (!isTripStyle(tripStyle)) {
-    throw new BadRequestError('El estilo de viaje no es válido')
+    throw new BadRequestError(MESSAGES.invalidTripStyle)
   }
 
   const booking = await Booking.create({
@@ -90,13 +91,13 @@ export async function deleteBooking(req: Request, res: Response) {
   const booking = await Booking.findById(req.params.bookingId)
 
   if (!booking) {
-    throw new NotFoundError('Reserva no encontrada')
+    throw new NotFoundError(MESSAGES.bookingNotFound)
   }
 
   if (booking.owner.toString() !== req.user?._id) {
-    throw new ForbiddenError('Esta reserva no te pertenece')
+    throw new ForbiddenError(MESSAGES.bookingNotOwned)
   }
 
   await booking.deleteOne()
-  res.json({ message: 'Reserva eliminada' })
+  res.json({ message: MESSAGES.bookingDeleted })
 }

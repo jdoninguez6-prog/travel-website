@@ -1,4 +1,5 @@
 import { Schema, model } from 'mongoose'
+import { NAME_MAX_LENGTH, NAME_MIN_LENGTH } from '../utils/constants.js'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -21,8 +22,8 @@ const userSchema = new Schema(
       type: String,
       required: true,
       trim: true,
-      minlength: 2,
-      maxlength: 30,
+      minlength: NAME_MIN_LENGTH,
+      maxlength: NAME_MAX_LENGTH,
     },
   },
   { timestamps: true },

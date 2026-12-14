@@ -2,7 +2,15 @@ import type { Request, Response } from 'express'
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 import User from '../models/user.js'
-import { JWT_SECRET, MIN_PASSWORD_LENGTH, TOKEN_EXPIRES_IN } from '../config/env.js'
+import { JWT_SECRET } from '../config/env.js'
+import {
+  BCRYPT_SALT_ROUNDS,
+  MESSAGES,
+  MIN_PASSWORD_LENGTH,
+  NAME_MAX_LENGTH,
+  NAME_MIN_LENGTH,
+  TOKEN_EXPIRES_IN,
+} from '../utils/constants.js'
 import {
   BadRequestError,
   ConflictError,
@@ -33,26 +41,24 @@ export async function createUser(req: Request, res: Response) {
   const password = typeof body.password === 'string' ? body.password : ''
 
   if (!email || !password || !name) {
-    throw new BadRequestError('El correo, la contraseña y el nombre son obligatorios')
+    throw new BadRequestError(MESSAGES.signupFieldsRequired)
   }
 
   if (password.length < MIN_PASSWORD_LENGTH) {
-    throw new BadRequestError(
-      `La contraseña debe tener al menos ${MIN_PASSWORD_LENGTH} caracteres`,
-    )
+    throw new BadRequestError(MESSAGES.passwordTooShort)
   }
 
-  if (name.length < 2 || name.length > 30) {
-    throw new BadRequestError('El nombre debe tener entre 2 y 30 caracteres')
+  if (name.length < NAME_MIN_LENGTH || name.length > NAME_MAX_LENGTH) {
+    throw new BadRequestError(MESSAGES.nameLength)
   }
 
   const existingUser = await User.exists({ email: email.toLowerCase() })
 
   if (existingUser) {
-    throw new ConflictError('Ya existe una cuenta con este correo')
+    throw new ConflictError(MESSAGES.emailTaken)
   }
 
-  const hash = await bcrypt.hash(password, 10)
+  const hash = await bcrypt.hash(password, BCRYPT_SALT_ROUNDS)
   const user = await User.create({ email, password: hash, name })
 
   res.status(201).json(toUserResponse(user))
@@ -65,7 +71,7 @@ export async function login(req: Request, res: Response) {
   const password = typeof body.password === 'string' ? body.password : ''
 
   if (!email || !password) {
-    throw new BadRequestError('El correo y la contraseña son obligatorios')
+    throw new BadRequestError(MESSAGES.signinFieldsRequired)
   }
 
   const user = await User.findOne({ email: email.toLowerCase() }).select('+password')
@@ -73,7 +79,7 @@ export async function login(req: Request, res: Response) {
 
   // Same answer for an unknown email and a wrong password.
   if (!user || !matches) {
-    throw new UnauthorizedError('Correo o contraseña incorrectos')
+    throw new UnauthorizedError(MESSAGES.wrongCredentials)
   }
 
   const token = jwt.sign({ _id: user._id.toString() }, JWT_SECRET, {
@@ -88,7 +94,7 @@ export async function getCurrentUser(req: Request, res: Response) {
   const user = await User.findById(req.user?._id)
 
   if (!user) {
-    throw new NotFoundError('Usuario no encontrado')
+    throw new NotFoundError(MESSAGES.userNotFound)
   }
 
   res.json(toUserResponse(user))

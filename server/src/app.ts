@@ -2,13 +2,10 @@ import cors from 'cors'
 import express from 'express'
 import mongoose from 'mongoose'
 import { CLIENT_ORIGIN, MONGO_URL, PORT } from './config/env.js'
-import { createUser, login } from './controllers/users.js'
-import auth from './middleware/auth.js'
 import errorHandler from './middleware/error-handler.js'
-import { signinLimiter, signupLimiter } from './middleware/limiters.js'
 import { NotFoundError } from './errors/http-errors.js'
-import usersRouter from './routes/users.js'
-import bookingsRouter from './routes/bookings.js'
+import router from './routes/index.js'
+import { MESSAGES, MONGO_MAX_POOL_SIZE } from './utils/constants.js'
 
 const app = express()
 
@@ -26,23 +23,16 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok' })
 })
 
-// Open routes: they hand out the token.
-app.post('/signup', signupLimiter, createUser)
-app.post('/signin', signinLimiter, login)
-
-// Everything below needs a valid token.
-app.use(auth)
-app.use('/users', usersRouter)
-app.use('/bookings', bookingsRouter)
+app.use(router)
 
 app.use(() => {
-  throw new NotFoundError('Recurso solicitado no encontrado')
+  throw new NotFoundError(MESSAGES.notFound)
 })
 
 app.use(errorHandler)
 
 mongoose
-  .connect(MONGO_URL, { maxPoolSize: 10 })
+  .connect(MONGO_URL, { maxPoolSize: MONGO_MAX_POOL_SIZE })
   .then(() => console.log('Conectado a MongoDB'))
   .catch((error: unknown) => console.error('Error al conectar a MongoDB:', error))
 

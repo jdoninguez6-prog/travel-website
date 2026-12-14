@@ -1,11 +1,12 @@
 import { rateLimit } from 'express-rate-limit'
+import { MESSAGES } from '../utils/constants.js'
 
 export const signinLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 10,
   standardHeaders: 'draft-7',
   legacyHeaders: false,
-  message: { message: 'Demasiados intentos de inicio de sesión. Inténtalo más tarde.' },
+  message: { message: MESSAGES.tooManySignins },
 })
 
 export const signupLimiter = rateLimit({
@@ -13,5 +14,5 @@ export const signupLimiter = rateLimit({
   limit: 5,
   standardHeaders: 'draft-7',
   legacyHeaders: false,
-  message: { message: 'Demasiados registros desde esta dirección. Inténtalo más tarde.' },
+  message: { message: MESSAGES.tooManySignups },
 })

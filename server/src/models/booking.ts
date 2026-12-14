@@ -1,4 +1,5 @@
 import { Schema, model } from 'mongoose'
+import { MAX_TRAVELERS } from '../utils/constants.js'
 
 export const TRIP_STYLES = [
   'Viaje guiado',
@@ -54,7 +55,7 @@ const bookingSchema = new Schema(
       type: Number,
       required: true,
       min: 1,
-      max: 9,
+      max: MAX_TRAVELERS,
     },
     tripStyle: {
       type: String,

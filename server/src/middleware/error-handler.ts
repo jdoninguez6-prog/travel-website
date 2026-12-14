@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from 'express'
 import mongoose from 'mongoose'
 import { HttpError } from '../errors/http-errors.js'
-import { SERVER_ERROR_MESSAGE } from '../config/env.js'
+import { MESSAGES } from '../utils/constants.js'
 
 function hasCode(error: unknown, code: number) {
   return typeof error === 'object' && error !== null && 'code' in error && error.code === code
@@ -29,25 +29,25 @@ export default function errorHandler(
   }
 
   if (error instanceof mongoose.Error.ValidationError) {
-    res.status(400).json({ message: 'Datos no válidos' })
+    res.status(400).json({ message: MESSAGES.invalidData })
     return
   }
 
   if (error instanceof mongoose.Error.CastError) {
-    res.status(400).json({ message: 'Identificador no válido' })
+    res.status(400).json({ message: MESSAGES.invalidId })
     return
   }
 
   if (hasType(error, 'entity.parse.failed')) {
-    res.status(400).json({ message: 'El cuerpo de la petición no es un JSON válido' })
+    res.status(400).json({ message: MESSAGES.invalidJson })
     return
   }
 
   if (hasCode(error, 11000)) {
-    res.status(409).json({ message: 'Ya existe una cuenta con este correo' })
+    res.status(409).json({ message: MESSAGES.emailTaken })
     return
   }
 
   console.error(error)
-  res.status(500).json({ message: SERVER_ERROR_MESSAGE })
+  res.status(500).json({ message: MESSAGES.serverError })
 }
