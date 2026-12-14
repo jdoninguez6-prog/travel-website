@@ -1,14 +1,26 @@
-import { Link, useParams } from 'react-router-dom'
+import { useContext } from 'react'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import { CurrentUserContext } from '../../contexts/CurrentUserContext'
+import type { NotifyFunction } from '../../types/notification'
+import type { AuthLocationState } from '../../types/user'
 import { findDestination } from '../../utils/destinations'
 import { getDestinationImage } from '../../utils/images'
-import { PRICE_FORMATTER } from '../../utils/constants'
+import { PRICE_FORMATTER, SIGNIN_PATH } from '../../utils/constants'
 import NotFound from '../NotFound/NotFound'
 import Forecast from '../Forecast/Forecast'
+import BookingForm from '../BookingForm/BookingForm'
 import arrowLeftIcon from '../../images/icons/arrow-left.svg'
 import '../../styles/destination-page.css'
+import '../../styles/booking.css'
 
-function DestinationPage() {
+interface DestinationPageProps {
+  onNotify: NotifyFunction
+}
+
+function DestinationPage({ onNotify }: DestinationPageProps) {
   const { slug = '' } = useParams<{ slug: string }>()
+  const currentUser = useContext(CurrentUserContext)
+  const location = useLocation()
   const destination = findDestination(slug)
 
   if (!destination) {
@@ -56,6 +68,21 @@ function DestinationPage() {
               <dd className="destination-page__stat-value">{destination.trips}</dd>
             </div>
           </dl>
+
+          {currentUser ? (
+            <BookingForm key={destination.slug} destination={destination} onNotify={onNotify} />
+          ) : (
+            <div className="booking booking_type_guest">
+              <p className="booking__text">Inicia sesión para reservar este viaje.</p>
+              <Link
+                className="button button_type_light"
+                to={SIGNIN_PATH}
+                state={{ from: location.pathname } satisfies AuthLocationState}
+              >
+                Iniciar sesión
+              </Link>
+            </div>
+          )}
         </div>
       </div>
 

@@ -1,0 +1,57 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field__label {
+  color: var(--color-soft);
+  font-size: 14px;
+}
+
+.field__input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  color-scheme: dark;
+  transition: border-color var(--transition);
+}
+
+.field__input:hover,
+.field__input:focus {
+  border-color: var(--color-accent-light);
+}
+
+.field__hint {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.form-message {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.form-message_type_error {
+  border: 1px solid rgba(240, 149, 149, 0.35);
+  background: rgba(226, 75, 74, 0.1);
+  color: #f7c1c1;
+}
+
+.form-message_type_success {
+  border: 1px solid rgba(99, 214, 160, 0.35);
+  background: rgba(46, 179, 117, 0.1);
+  color: #b4f0d2;
+}
+
+.form-message__link {
+  color: var(--color-white);
+  font-weight: 600;
+}
