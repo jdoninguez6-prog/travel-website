@@ -1,0 +1,60 @@
+.booking {
+  margin-top: 24px;
+  padding: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.booking_type_guest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.booking__title {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.booking__text {
+  margin: 0 0 18px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.booking_type_guest .booking__text {
+  margin: 0;
+  color: var(--color-soft);
+  font-size: 15px;
+}
+
+.booking__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.booking__wide {
+  grid-column: 1 / -1;
+}
+
+.booking__total {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.booking__total-value {
+  color: var(--color-white);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .booking__form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

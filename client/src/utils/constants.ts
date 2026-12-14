@@ -1,3 +1,4 @@
+import type { BookingStatus, TripStyle } from '../types/booking'
 import type { RegionFilterValue } from '../types/destination'
 
 export const SITE_NAME = 'Wanderly'
@@ -30,6 +31,10 @@ export const NAV_LINKS = [
   { path: '/about', label: 'Sobre el autor' },
 ]
 
+export const MY_TRIPS_PATH = '/my-trips'
+export const SIGNIN_PATH = '/signin'
+export const SIGNUP_PATH = '/signup'
+
 export const TECHNOLOGIES = ['React', 'TypeScript', 'Vite', 'React Router', 'CSS Grid y Flexbox']
 
 export const WEATHER_API_URL: string =
@@ -47,3 +52,45 @@ export const DAY_FORMATTER = new Intl.DateTimeFormat('es-MX', {
   weekday: 'short',
   day: 'numeric',
 })
+
+// Wanderly API (server folder). Without .env it falls back to the local server.
+export const API_URL: string = import.meta.env.VITE_API_URL ?? 'http://localhost:3001'
+
+export const TOKEN_STORAGE_KEY = 'wanderly-token'
+export const MIN_PASSWORD_LENGTH = 8
+export const NAME_MIN_LENGTH = 2
+export const NAME_MAX_LENGTH = 30
+export const MAX_TRAVELERS = 9
+export const NOTIFICATION_DURATION_MS = 4000
+
+export const TRIP_STYLES: TripStyle[] = [
+  'Viaje guiado',
+  'Por mi cuenta',
+  'Aventura',
+  'Cultural',
+  'Lujo',
+  'En familia',
+]
+
+export const BOOKING_STATUS_LABELS: Record<BookingStatus, string> = {
+  pending: 'Pendiente',
+  confirmed: 'Confirmada',
+  cancelled: 'Cancelada',
+}
+
+// Booking dates are stored as UTC midnight, so they are shown in UTC too.
+export const TRIP_DATE_FORMATTER = new Intl.DateTimeFormat('es-MX', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+export const MESSAGES = {
+  signupSuccess: '¡Cuenta creada! Ya puedes iniciar sesión.',
+  logout: 'Has cerrado sesión. ¡Vuelve pronto!',
+  bookingCreated: 'Reserva creada. La encontrarás en "Mis viajes".',
+  bookingDeleted: 'Reserva eliminada.',
+  returnBeforeDeparture: 'La fecha de regreso debe ser posterior a la de salida.',
+  welcome: (name: string) => `¡Hola, ${name}! Has iniciado sesión.`,
+}
